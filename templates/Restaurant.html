@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Restaurants | BookEase</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <h2>BookEase</h2>
+        </div>
+
+        <!-- Menu Toggle (Mobile) -->
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+
+
+        <ul class="nav-links" id = "nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('hotels') }}">Hotels</a></li>
+            <li><a href="{{ url_for('restaurants') }}">Restaurants</a></li>
+            <li><a href="{{ url_for('contact') }}">Contact</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- HEADER (Same as Hotel Header Style) -->
+<header class="hotel-header">
+    <h1 style="margin-top: 50px;">Book a Table</h1>
+    <p>Reserve your table at top restaurants</p>
+</header>
+
+<!-- CHECK AVAILABILITY (SAME AS HOTEL UI) -->
+<section class="check-availability-section">
+    <div class="check-container">
+        <h2>Check Availability</h2>
+
+        <form class="check-form" onsubmit="filterRestaurants(); return false;">
+
+            <div class="field">
+                <label>Date</label>
+                <input type="date" required>
+            </div>
+
+            <div class="field">
+                <label>Time</label>
+                <input type="time" required>
+            </div>
+
+            <div class="field">
+                <label>Seater</label>
+                <select id="seaterFilter" required>
+                    <option value="all">All Seaters</option>
+                    <option value="2-seater">2-Seater</option>
+                    <option value="4-seater">4-Seater</option>
+                    <option value="6-seater">6+ Seater</option>
+                </select>
+            </div>
+
+            <button type="submit">Search</button>
+
+        </form>
+    </div>
+</section>
+
+<!-- RESTAURANT CARDS (SAME CARD STYLE AS ROOMS) -->
+<section class="restaurants">
+
+    <div class="restaurant-card 2-seater">
+        <img src="{{ url_for('static', filename='images/2seater.png') }}">
+        <div class="restaurant-content">
+            <h3>The Royal Dine</h3>
+            <p>Multi-Cuisine • Fine Dining</p>
+            <p>⭐ 4.5 Rating</p>
+            <a href="{{ url_for('book_restaurant', restaurant_name='The Royal Dine') }}" class="btn">
+                Book Table
+            </a>
+        </div>
+    </div>
+
+    <div class="restaurant-card 4-seater">
+        <img src="{{ url_for('static', filename='images/4seater.png') }}">
+        <div class="restaurant-content">
+            <h3>Spice Garden</h3>
+            <p>Indian • Chinese</p>
+            <p>⭐ 4.3 Rating</p>
+            <a href="{{ url_for('book_restaurant', restaurant_name='Spice Garden') }}" class="btn">
+                Book Table
+            </a>
+        </div>
+    </div>
+
+    <div class="restaurant-card 6-seater">
+        <img src="{{ url_for('static', filename='images/6seater.png') }}">
+        <div class="restaurant-content">
+            <h3>Urban Café</h3>
+            <p>Italian • Continental</p>
+            <p>⭐ 4.6 Rating</p>
+            <a href="{{ url_for('book_restaurant', restaurant_name='Urban Café') }}" class="btn">
+                Book Table
+            </a>
+        </div>
+    </div>
+
+</section>
+
+<!-- FOOTER (UNCHANGED) -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+
+            <div class="footer-section">
+                <h4>BookEase</h4>
+                <p>Making bookings simple and hassle-free.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Features</a></li>
+                    <li><a href="#">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 BookEase. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- FILTER SCRIPT -->
+<script>
+function filterRestaurants() {
+    const selected = document.getElementById("seaterFilter").value;
+    const cards = document.querySelectorAll(".restaurant-card");
+
+    cards.forEach(card => {
+        if (selected === "all" || card.classList.contains(selected)) {
+            card.style.display = "block";
+        } else {
+            card.style.display = "none";
+        }
+    });
+}
+</script>
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+</script>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

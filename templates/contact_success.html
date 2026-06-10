@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message Sent</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        /* Horizontal center */
+        align-items: center;
+        /* Vertical center */
+        background: radial-gradient(circle at top left, #0f172a, #065f46);
+    }
+</style>
+
+<body>
+    <div class="sucess-wrapper">
+        <div class="success-card">
+            <div class="icon">✓</div>
+            <h2>Thank you for contacting us!</h2>
+            <p>Your message has been received successfully.</p>
+            <a href="/" class="home-btn">Go Back Home</a>
+        </div>
+    </div>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+
+</html>

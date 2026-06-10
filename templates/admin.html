@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookEase | Admin Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="admin-body">
+
+<!-- ===== TOP NAV ===== -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h2>BookEase</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="{{ url_for('home') }}">Home</a></li>
+            <li><a href="{{ url_for('logout') }}">Logout</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ===== ADMIN DASHBOARD ===== -->
+<div class="admin-container">
+
+    <h1 class="admin-title">Administrative Dashboard</h1>
+
+    <!-- ===== USERS ===== -->
+    <section class="admin-card">
+        <h2>👤 Registered Users</h2>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Username</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Role</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.id }}</td>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.phone }}</td>
+                        <td>{{ user.email }}</td>
+                        <td>
+                            {% if user.is_admin %}
+                                <span class="badge badge-admin">Admin</span>
+                            {% else %}
+                                <span class="badge badge-user">User</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== HOTEL BOOKINGS ===== -->
+    <section class="admin-card">
+        <h2>🏨 Hotel Bookings</h2>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Guest</th>
+                        <th>Room Type</th>
+                        <th>Check-In</th>
+                        <th>Check-Out</th>
+                        <th>Payment</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for h in hotels %}
+                    <tr>
+                        <td>{{ h.order_id }}</td>
+                        <td>{{ h.name }}</td>
+                        <td>{{ h.room_type }}</td>
+                        <td>{{ h.check_in }}</td>
+                        <td>{{ h.check_out }}</td>
+                        <td>
+                            {{ h.payment_method if h.payment_method else "Not Provided" }}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== RESTAURANT BOOKINGS ===== -->
+    <section class="admin-card">
+        <h2>🍽 Restaurant Bookings</h2>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Seater</th>
+                        <th>Time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for r in restaurants %}
+                    <tr>
+                        <td>{{ r.order_id }}</td>
+                        <td>{{ r.name }}</td>
+                        <td>{{ r.email }}</td>
+                        <td>{{ r.phone }}</td>
+                        <td>{{ r.seater }}</td>
+                        <td>{{ r.time }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT MESSAGES ===== -->
+    <section class="admin-card">
+        <h2>📩 Contact Messages</h2>
+
+        <div class="table-wrapper">
+   
+
+ <table class="admin-table">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Message</th>
+        <th>Date</th>
+    </tr>
+
+    {% for contact in contacts %}
+    <tr>
+        <td>{{ contact.id }}</td>
+        <td>{{ contact.name }}</td>
+        <td>{{ contact.email }}</td>
+        <td>{{ contact.message }}</td>
+        <td>{{ contact.created_at }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+        </div>
+    </section>
+
+    <div class="admin-footer">
+        <a href="{{ url_for('home') }}" class="btn btn-primary">⬅ Back to Home</a>
+    </div>
+
+</div>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

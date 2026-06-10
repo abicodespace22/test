@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reserve Table | BookEase</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="booking-bg">
+
+<nav class="navbar">
+
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <h2>BookEase</h2>
+        </div>
+
+        <!-- Menu Toggle (Mobile) -->
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+
+        <ul class="nav-links" id = "nav-links">
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+    <li><a href="{{ url_for('hotels') }}">Hotels</a></li>
+    <li><a href="{{ url_for('restaurants') }}">Restaurants</a></li>
+    <li><a href="{{ url_for('contact') }}">Contact</a></li>
+</ul>
+
+    </div>
+</nav>
+
+<div class="booking-wrapper">
+
+<div class="booking-card">
+
+<h2 class="booking-title">Restaurant Reservation</h2>
+
+
+
+<form method="POST" id="booking-form">
+
+<h3 class="section-title">Customer Details</h3>
+
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email Address" required>
+<input type="text" name="phone" placeholder="Phone Number" required>
+
+<h3 class="section-title">Reservation Details</h3>
+
+<label>Number of Seats</label>
+<select name="seater">
+<option>2 Seater</option>
+<option>4 Seater</option>
+<option>6 Seater</option>
+</select>
+
+<label>Booking Time</label>
+<input type="time" name="time" required>
+
+<button class="confirm-btn">Reserve Table</button>
+
+</form>
+
+</div>
+</div>
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    // Reservation Processing Animation
+    const form = document.getElementById('booking-form');
+    const overlay = document.getElementById('payment-overlay');
+    if (form && overlay) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            overlay.classList.add('active');
+            setTimeout(() => {
+                form.submit();
+            }, 3000); // 3 seconds simulation
+        });
+    }
+</script>
+
+<!-- Payment Overlay -->
+<div class="payment-overlay" id="payment-overlay">
+    <div class="spinner"></div>
+    <h3>Confirming Reservation...</h3>
+    <p>Please do not close or refresh this window.</p>
+</div>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

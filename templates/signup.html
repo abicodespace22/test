@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <title>Sign Up | BookEase</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="login-page">
+
+<!-- Navigation Bar -->
+<nav class="navbar">
+    <div class="container">
+        <div class="logo">
+            <h2>
+                <a href="/" style="text-decoration: none; color: inherit;">
+                    BookEase
+                </a>
+            </h2>
+        </div>
+    </div>
+</nav>
+
+<!-- Signup Card -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-messages">
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<div class="login_wrapper">
+    <div class="signup_container">
+        <h2>Create Account</h2>
+        <p class="login-sub">Join BookEase and start booking</p>
+
+        <form action="/signup" method="post">
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="tel" name="phone" placeholder="Phone Number" required>
+            <input type="email" name="email" placeholder="Email Address" required>
+            <input type="password" name="password" placeholder="Password" required>
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <div class="link">
+            Already have an account?
+            <a href="/login">Login</a>
+        </div>
+    </div>
+</div>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

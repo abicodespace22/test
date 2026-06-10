@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="BookEase — Your one-stop platform for hotel and restaurant bookings. Book rooms, reserve tables, and enjoy seamless experiences.">
+    <title>BookEase — Hotel & Restaurant Booking Platform</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <h2><a href="{{ url_for('home') }}">BookEase</a></h2>
+        </div>
+
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <ul class="nav-links" id="nav-links">
+            <li><a href="{{ url_for('home') }}" class="active">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#hotels">Stay & Dine</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="{{ url_for('track_booking') }}">Track Booking</a></li>
+            <li><a href="{{ url_for('admin_dashboard') }}">Admin</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+    <div class="hero-slide slide1"></div>
+    <div class="hero-slide slide2"></div>
+    <div class="hero-slide slide3"></div>
+
+    <div class="hero-content">
+        <h1>Book Your Perfect Stay<br>& Dining Experience</h1>
+        <p>Discover and reserve top-rated hotels and restaurants — instant confirmation, zero hassle.</p>
+        <div class="cta-buttons">
+            <a href="{{ url_for('hotels') }}" class="btn btn-primary">Get Started →</a>
+            <a href="#features" class="btn btn-secondary">Learn More</a>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features" class="features">
+    <div class="container">
+        <h2>Why Choose BookEase?</h2>
+        <p class="section-subtitle">Everything you need for a seamless booking experience, all in one place.</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🏨</div>
+                <h3>Real-Time Availability</h3>
+                <p>Check availability instantly and book your favorite hotel room or restaurant table in seconds.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔐</div>
+                <h3>Secure Payments</h3>
+                <p>Multiple payment options including UPI, debit card, credit card, and net banking with full security.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3>Easy to Use</h3>
+                <p>User-friendly interface designed for everyone. No technical knowledge required.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Instant Confirmation</h3>
+                <p>Get immediate booking confirmation with email and SMS notifications.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Flexible Refunds</h3>
+                <p>Cancel anytime and receive refunds based on our fair refund policy.</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Save Time</h3>
+                <p>No more waiting in lines. Book from home and enjoy your experience hassle-free.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+        <p class="section-subtitle">Five simple steps to your perfect booking.</p>
+
+        <div class="steps-grid">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Sign Up</h3>
+                <p>Create your account in seconds</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Search</h3>
+                <p>Browse hotels and restaurants</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Book</h3>
+                <p>Select dates and make a reservation</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Pay</h3>
+                <p>Complete payment securely</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <h3>Confirm</h3>
+                <p>Receive booking confirmation</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= BOOKING OPTIONS ================= -->
+<section id="hotels" class="booking-options">
+    <div class="container">
+        <h2>What Would You Like to Book?</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.7);">Choose your experience and get started in minutes.</p>
+
+        <div class="options-grid">
+            <div class="option-card">
+                <div class="icon">🏨</div>
+                <h3>Hotel Rooms</h3>
+                <p>Find and book your perfect hotel room with real-time availability and instant confirmation.</p>
+                <a href="{{ url_for('hotels') }}" class="btn-orange">Browse Hotels →</a>
+            </div>
+
+            <div class="option-card">
+                <div class="option-icon">🍽️</div>
+                <h3>Restaurant Tables</h3>
+                <p>Reserve your table at top restaurants and avoid waiting in long queues.</p>
+                <a href="{{ url_for('restaurants') }}" class="btn-orange">Browse Restaurants →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section id="about" class="about">
+    <div class="container">
+        <h2>About BookEase</h2>
+        <p class="section-subtitle">A modern platform designed to revolutionize how you book.</p>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p>BookEase is a modern online booking platform designed to revolutionize how you book hotels and restaurants. We combine cutting-edge technology with a user-first approach to deliver an unparalleled booking experience.</p>
+
+                <ul>
+                    <li>Real-time booking and availability updates</li>
+                    <li>Secure online payment processing</li>
+                    <li>Automatic confirmations and reminders</li>
+                    <li>Efficient crowd management</li>
+                    <li>Flexible refund policies</li>
+                </ul>
+            </div>
+
+            <div class="about-stats">
+                <div class="stat-item">
+                    <h3>50+</h3>
+                    <p>Partner Hotels & Restaurants</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>10K+</h3>
+                    <p>Happy Customers</p>
+                </div>
+
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Secure Transactions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Get in Touch</h2>
+        <p class="section-subtitle">Have a question? We'd love to hear from you.</p>
+
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="info-item">
+                    <h3>📧 Email</h3>
+                    <p>support@bookease.com</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>📞 Phone</h3>
+                    <p>+91-800-BOOKEASE</p>
+                </div>
+
+                <div class="info-item">
+                    <h3>📍 Address</h3>
+                    <p>123 Booking Street, Tech City</p>
+                </div>
+            </div>
+
+            <form class="contact-form" method="POST" action="{{ url_for('contact') }}">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" placeholder="Your Message" rows="5" required></textarea>
+                <button type="submit">Send Message →</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>BookEase</h4>
+                <p>Making bookings simple, fast, and hassle-free since 2026.</p>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="{{ url_for('home') }}">Home</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms & Conditions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Follow Us</h4>
+                <div class="social-links">
+                    <a href="#">Facebook</a>
+                    <a href="#">Twitter</a>
+                    <a href="#">Instagram</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 BookEase. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Mobile menu toggle
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+    toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+
+    // Navbar scroll effect
+    window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    // Animate elements on scroll
+    const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -40px 0px" };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = "1";
+                entry.target.style.transform = "translateY(0)";
+            }
+        });
+    }, observerOptions);
+
+    document.querySelectorAll('.feature-card, .step, .option-card, .stat-item, .info-item').forEach(el => {
+        el.style.opacity = "0";
+        el.style.transform = "translateY(20px)";
+        el.style.transition = "opacity 0.6s ease, transform 0.6s ease";
+        observer.observe(el);
+    });
+</script>
+
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

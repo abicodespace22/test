@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Booking</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+    .track-container {
+    width: 450px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.track-container h2 {
+    margin-top: 0;
+    color: #333;
+    margin-top: 60px;
+}
+
+/* Form */
+.track-container input[type="text"] {
+    width: 90%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.track-container input[type="text"]:focus {
+    border-color: #4e73df;
+    outline: none;
+    box-shadow: 0 0 6px rgba(78,115,223,0.3);
+}
+
+.track-container button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #4e73df;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.track-container button:hover {
+    background: #2e59d9;
+}
+
+/* Booking Result */
+.booking-result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 10px;
+    background: #f8f9fc;
+    text-align: left;
+}
+
+.booking-result h3 {
+    margin-top: 10px;
+    color: #333;
+}
+
+.booking-result p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+strong {
+    color: #333;
+}
+
+/* Booking Type Badge */
+.type-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.hotel {
+    background: #4e73df;
+}
+
+.restaurant {
+    background: #1cc88a;
+}
+
+/* Error */
+.error {
+    margin-top: 15px;
+    color: #e74a3b;
+    font-weight: bold;
+}
+
+</style>
+</head>
+<body>
+<nav class="navbar">
+
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <h2>BookEase</h2>
+        </div>
+
+        <!-- Menu Toggle (Mobile) -->
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+
+        <ul class="nav-links" id = "nav-links">
+
+   <li><a href="{{ url_for('home') }}">Home</a></li>
+
+ 
+</ul>
+               
+        </div>
+    </nav>
+<div class="track-container">
+
+    <h2>Track Your Booking</h2>
+
+    <form method="POST">
+        <input type="text" name="order_id" placeholder="Enter Order ID (e.g. BE123ABC)" required>
+        <button type="submit">Track Booking</button>
+    </form>
+
+    {% if booking %}
+
+        <div class="booking-result">
+
+            {% if booking_type == "hotel" %}
+                <span class="type-badge hotel">Hotel Booking</span>
+                <h3>Hotel Details</h3>
+                <p><strong>Name:</strong> {{ booking.name }}</p>
+                <p><strong>Room Type:</strong> {{ booking.room_type }}</p>
+                <p><strong>Check-in:</strong> {{ booking.check_in }}</p>
+                <p><strong>Check-out:</strong> {{ booking.check_out }}</p>
+                <p><strong>Payment:</strong> {{ booking.payment_method }}</p>
+
+            {% elif booking_type == "restaurant" %}
+                <span class="type-badge restaurant">Restaurant Booking</span>
+                <h3>Restaurant Details</h3>
+                <p><strong>Name:</strong> {{ booking.name }}</p>
+                <p><strong>Email:</strong> {{ booking.email }}</p>
+                <p><strong>Phone:</strong> {{ booking.phone }}</p>
+                <p><strong>Seater:</strong> {{ booking.seater }}</p>
+                <p><strong>Booking Time:</strong> {{ booking.time }}</p>
+
+            {% endif %}
+
+        </div>
+
+    {% elif booking is not none %}
+        <p class="error">No booking found with this Order ID.</p>
+    {% endif %}
+
+</div>
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+</script>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>

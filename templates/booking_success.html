@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed</title>
+    <link rel="stylesheet" href="/static/style.css">
+<style>
+    .success-container {
+    width: 420px;
+    margin: 100px auto;
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+.success-container h2 {
+    margin-top: 0;
+    color: #1cc88a;
+}
+
+.success-container p {
+    color: #555;
+    margin: 10px 0;
+}
+
+.order-id {
+    font-size: 32px;
+    color: #e91e63;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
+.track-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background: #4e73df;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.track-btn:hover {
+    background: #2e59d9;
+}
+</style>
+</head>
+<body>
+<nav class="navbar">
+
+    <div class="nav-container">
+        <!-- Logo -->
+        <div class="logo">
+            <h2>BookEase</h2>
+        </div>
+
+        <!-- Menu Toggle (Mobile) -->
+        <div class="menu-toggle" id="menu-toggle">
+            ☰
+        </div>
+
+        <ul class="nav-links" id = "nav-links">
+
+    <li><a href="{{ url_for('home') }}">Home</a></li>
+
+  
+</ul>
+               
+        </div>
+    </nav>
+<div class="success-container">
+    <h2>🎉 Booking Confirmed!</h2>
+
+    <p>Your Order ID:</p>
+
+    <div class="order-id">{{ order_id }}</div>
+
+    <p>Please save this Order ID to track your booking.</p>
+
+    <a href="{{ url_for('track_booking') }}" class="track-btn">
+        Track Booking
+    </a>
+</div>
+<script>
+    const toggle = document.getElementById("menu-toggle");
+    const navLinks = document.getElementById("nav-links");
+
+    toggle.addEventListener("click", () => {
+        navLinks.classList.toggle("active");
+    });
+</script>
+
+<!-- Mobile Bottom Navigation -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item">
+        <span class="bnav-icon">🏠</span>
+        <span class="bnav-label">Home</span>
+    </a>
+    <a href="/hotels" class="bnav-item">
+        <span class="bnav-icon">🏨</span>
+        <span class="bnav-label">Hotels</span>
+    </a>
+    <a href="/restaurants" class="bnav-item">
+        <span class="bnav-icon">🍽️</span>
+        <span class="bnav-label">Dine</span>
+    </a>
+    <a href="/track-booking" class="bnav-item">
+        <span class="bnav-icon">📍</span>
+        <span class="bnav-label">Track</span>
+    </a>
+</nav>
+
+</body>
+</html>
